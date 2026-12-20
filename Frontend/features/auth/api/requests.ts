@@ -17,7 +17,7 @@ export async function request<T>(
   url: string,
   options?: RequestInit
 ): Promise<T> {
-  const response = await fetch(url, {
+  const response = await fetch(`${base_url}${url}`, {
     headers: {
       "Content-Type": "application/json",
       ...options?.headers,
@@ -35,15 +35,15 @@ export async function request<T>(
 }
 
 export const login = (payload: LoginPayload) => {
-    return request<LoginSuccessResponse>("/api/auth/login", {
-        method: "POST",
-        body: JSON.stringify(payload)
-    })
+  return request<LoginSuccessResponse>("/api/auth/login", {
+    method: "POST",
+    body: JSON.stringify(payload)
+  })
 }
 
 export const signup = (payload: SignupPayload) => request<SignupSuccessResponse>(`/api/auth/signup`, {
-    method: "POST",
-    body: JSON.stringify(payload),
+  method: "POST",
+  body: JSON.stringify(payload),
 })
 
 export const sendOtp = (payload: SendOtpPayload) =>
