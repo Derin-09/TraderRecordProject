@@ -10,26 +10,30 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.enableCors({
-    origin: 'http://localhost:3000',
+    // origin: 'http://localhost:3000',
+    origin: [
+      'http://localhost:3000',
+      'https://sabitrade.vercel.app',
+    ],
     credentials: true,
   });
 
   app.useGlobalPipes(
-  new ValidationPipe({
-    whitelist: true,
-    transform: true,
-    forbidNonWhitelisted: true,
-  }),
-);
+    new ValidationPipe({
+      whitelist: true,
+      transform: true,
+      forbidNonWhitelisted: true,
+    }),
+  );
 
-app.useGlobalInterceptors(
-  new BigIntInterceptor(),
-  // new TransformInterceptor(),
-);
+  app.useGlobalInterceptors(
+    new BigIntInterceptor(),
+    // new TransformInterceptor(),
+  );
 
-// app.useGlobalFilters(
-//   new HttpExceptionFilter(),
-// );
+  // app.useGlobalFilters(
+  //   new HttpExceptionFilter(),
+  // );
 
   const config = new DocumentBuilder()
     .setTitle('SabiMarket API')
@@ -38,11 +42,11 @@ app.useGlobalInterceptors(
     )
     .setVersion('1.0')
     .addBearerAuth({
-    type: 'http',
-    scheme: 'bearer',
-    bearerFormat: 'JWT',
-  },
-  'access-token',)
+      type: 'http',
+      scheme: 'bearer',
+      bearerFormat: 'JWT',
+    },
+      'access-token',)
     .build();
 
   app.setGlobalPrefix('api');
